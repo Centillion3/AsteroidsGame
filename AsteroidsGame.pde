@@ -1,12 +1,15 @@
 Spaceship spaceship;
 Asteroid asteroid;
+Bullet bullet;
 
 boolean isUpPressed = false;
 boolean isLeftPressed = false;
 boolean isRightPressed = false;
+boolean isShootPressed = false;
 
 Star[] stars = new Star[100];
 ArrayList<Asteroid> asteroids = new ArrayList<Asteroid>();
+ArrayList<Bullet> bullets = new ArrayList<Bullet>();
 
 public void setup() 
 {
@@ -27,10 +30,11 @@ public void draw()
     asteroids.get(i).move();
     asteroids.get(i).show();
     if(dist((float)asteroids.get(i).getMyCenterX(), 
-    (float)asteroids.get(i).getMyCenterY(), 
-    (float)spaceship.getMyCenterX(), 
-    (float)spaceship.getMyCenterY()) <= 30){
-      asteroids.remove(i);
+            (float)asteroids.get(i).getMyCenterY(), 
+            (float)spaceship.getMyCenterX(), 
+            (float)spaceship.getMyCenterY()) <= 30) {
+        asteroids.remove(i);
+        i--;
     }
   }
   if (isUpPressed) {
@@ -43,6 +47,26 @@ public void draw()
     spaceship.turn(7);
   }
   
+  if(isShootPressed){
+    bullets.add(new Bullet(spaceship));
+    isShootPressed = false;
+  }
+  
+  for(int i = bullets.size() - 1; i >= 0; i--) {
+    bullets.get(i).move();
+    bullets.get(i).show();
+    for(int j = asteroids.size() - 1; j >= 0; j--) {
+      if(dist((float)asteroids.get(j).getMyCenterX(),
+              (float)asteroids.get(j).getMyCenterY(),
+              (float)bullets.get(i).getMyCenterX(),
+              (float)bullets.get(i).getMyCenterY()) <= 30) {
+        asteroids.remove(j);
+        bullets.remove(i);
+        break;
+      }
+    }
+  }
+  
   spaceship.move();
   spaceship.show();
 }
@@ -52,6 +76,7 @@ public void keyPressed() {
   if (key == 'w') isUpPressed = true;
   if (key == 'a') isLeftPressed = true;
   if (key == 'd') isRightPressed = true;
+  if (key == 's') isShootPressed = true; 
   if (key == 'h') spaceship.hyperSpace();
 }
 
@@ -60,4 +85,5 @@ public void keyReleased() {
   if (key == 'w') isUpPressed = false;
   if (key == 'a') isLeftPressed = false;
   if (key == 'd') isRightPressed = false;
+  if (key == 's') isShootPressed = false;
 }
