@@ -24,4 +24,7 @@ class Spaceship extends Floater
     
     public double getMyCenterX(){return myCenterX;}
     public double getMyCenterY(){return myCenterY;}
+    public double getMyXspeed(){return myXspeed;}
+    public double getMyYspeed(){return myYspeed;}
+    public double getMyPointDirection(){return myPointDirection;}
 }
